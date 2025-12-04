@@ -36,7 +36,7 @@ The main command is `/uniteddungeonsadmin`. This guide uses the alias `/uda` for
 
 All room commands (except for `create`) require the editing player to be inside of the room they want to change.
 
-* `/uda room...`
+* `/uda room ...`
     * `create <room_name> [width] [length]` — Creates a new room with default size 8, 8, 8. Use the optional arguments for width and length to create rooms with odd edge lengths. **Attention: use underscores (_) for spaces in the name.**
     * `delete` — Deletes the room and all contents.
     * `info` — Displays the current values of the various internal room fields.
@@ -57,7 +57,7 @@ All room commands (except for `create`) require the editing player to be inside 
 
 Reward chests are loot chests that are spawned when a room is completed. All commands except `create` require the player to stand at the location of a reward chest.
 
-* `/uda chest...`
+* `/uda chest ...`
     * `create` — Creates a reward chest location at the player's position.
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
@@ -87,7 +87,7 @@ If all combined chances are below 100%, the remaining percentages will return no
 
 Lock chests are chests that serve as "locks" for a room and need to be solved by placing required items into them. A room is only considered complete if **all** lock chests inside of it are solved (alongside other mechanics like spawners).
 
-* `/uda lockchest...`
+* `/uda lockchest ...`
     * `create` — Creates a lock chest location at the player's position.
     * `remove` — Removes a lock chest location.
     * `info` — Displays the current values of the various internal lock chest fields.
@@ -108,3 +108,25 @@ For example:
 This will require a player to place **exactly** 16 oak logs, 32 stone blocks and 1 custom ItemsAdder item _myitem_ into the chest.
 
 ## Barrier commands
+
+Barriers are blocks that either spawn or despawn when a room is reset ot completed. By default, a barrier will spawn on reset of a dungeon and despawn when a room is completed (e.g. to allow players to progress through a door when a room is finished), but can also be set to behave the other way around (e.g. to spawn a new bridge when a room completes).
+
+* `/uda barrier ...`
+    * `create` — Creates a reward chest location at the player's position.
+    * `remove` — Removes a reward chest location.
+    * `info` — Displays the current values of the various internal chest fields.
+    * `set...`
+        * `material <material_name>` — Sets block material used (Bukkit or custom), e.g. SMOOTH_SANDSTONE
+        * `height <number_in_blocks>` — Sets height of the barrier
+        * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the block will be facing on spawn, is supported by the block type.
+        * `triggerChance <decimal_number>` — The chance of the barrier spawning / despawning, in a range from 0.0 - 1.0
+        * `inverse <true|false>` — If inverse is true, the barrier will **spawn on reset and despawen on room completion**. If inverse is false, it will spawn on reset and despawn on room completion.
+
+## Spawner Commands
+
+Spawners (surprisingly) spawn dungeon mobs when players get within their activation radius. Spawners count as completed when the `killsToComplete` number of killed mobs is reached, after which they will stop spawning. A room only counts as completed if **all spawners in it are completed** (alongside other mechanics like lock chests). 
+
+* `/uda spawner ...`
+    * `create` — Creates a reward chest location at the player's position.
+    * `remove` — Removes a reward chest location.
+    * `info` — Displays the current values of the various internal chest fields.
