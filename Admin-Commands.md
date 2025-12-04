@@ -37,14 +37,18 @@ The main command is `/uniteddungeonsadmin`. This guide uses the alias `/uda` for
 All room commands (except for `create`) require the editing player to be inside of the room they want to change.
 
 * `/uda room...`
-    * `create <room_name> [width] [length]` — Creates a new room with default size 8, 8, 8. Use the optional arguments for width and length to create rooms with odd edge lengths.
+    * `create <room_name> [width] [length]` — Creates a new room with default size 8, 8, 8. Use the optional arguments for width and length to create rooms with odd edge lengths. **Attention: use underscores (_) for spaces in the name.**
     * `delete` — Deletes the room and all contents.
     * `info` — Displays the current values of the various internal room fields.
     * `expand <x|y|z> <number>` — Expands the room along the chosen axis by the given number of blocks **on both sides**. The number can be negative to shrink.
     * `move <x|y|z> <number>` — Moves the room along the chosen axis by the given number of blocks. The number can be negative.
     * `state <edit|reset|complete>` — Sets the room to one of the three states:
-        * Edit: Despawn all room elements.
-        * Reset: Spawns barriers and lock chests, despawn rewards chest (simulates room reset)
-        * Complete: Despawns barriers and lock chests, spawns reward chests (simulates room completion)
-
-
+        * Edit — Despawn all room elements.
+        * Reset — Spawns barriers and lock chests, despawn rewards chest (simulates room reset)
+        * Complete — Despawns barriers and lock chests, spawns reward chests (simulates room completion)
+    * `set ...`
+        * `name <new_name>` — Sets a new name for this room. **Attention: use underscores (_) for spaces.**
+        * `showTitle <true|false>` — If true, players entering the room will see a title screen with the dungeon and room name.
+        * `enableLocking <true|false>` — If true, this room can be used to start a dungeon party / lock the dungeon.
+        * `mustBeCompleted <true|false>` — If true, the room must be solved (e.g. all lock chests and all spawners completed). A dungeon as a whole is only considered complete when **all rooms** with `mustBeCompleted = true` have been solved. _Rooms without solvable elements (like spawners) are considered solved by default._
+        * `needsOtherRoomCompleted <room_name>` — If set to a room name, the provided room **must have been solved** before players are allowed to enter this room. (This is a measure against cheating, e.g. players skipping rooms by glitching through walls etc.)
