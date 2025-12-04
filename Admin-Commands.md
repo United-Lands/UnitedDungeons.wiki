@@ -62,19 +62,19 @@ Reward chests are loot chests that are spawned when a room is completed. All com
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
     * `set...`
-        * `rewards <rewards_string>` — sets the fixed item loot table of this chest (see **Rewards String Formatting** below).
+        * `rewards <rewards_string>` — Sets the fixed item loot table of this chest (see **Rewards String Formatting** below).
         * `randomRewards <rewards_string>` — sets the random item loot table of this chest (see **Rewards String Formatting** below). The number of picks from this loot table is determined by `randomRewardCount`.
         * `randomRewardCount` — Sets how many times loot is picked from the `randomRewards` when the chest spawns.
 
 ### Rewards String Formatting
 
-The reward strings must adhere to the folling format:
+The reward strings must adhere to the following format:
 
 `<percentage>%<material_name>#<min_amount>[-<max_amount>];<percentage>%<material_name>#<min_amount>[-<max_amount>];...`
 
 For example:
 
-`25%OAK_LOG#16-32;50%STONE#32-64,25%customitems:myitem#1`
+`25%OAK_LOG#16-32;50%STONE#32-64;25%customitems:myitem#1`
 
 A pick from this table will have
 * 25% chance to return between 16 and 32 oak logs,
@@ -82,3 +82,29 @@ A pick from this table will have
 * 25% chance to return 1 custom ItemsAdder item _myitem_ in the namespace _customitem_
 
 If all combined chances are below 100%, the remaining percentages will return nothing. If all combined chances exceed 100%, they will be normalized to add up to 100% (e.g. 50% + 50% + 50% + 50% = 200% will effectively result in 25% + 25% + 25% + 25% = 100%) 
+
+## Lock Chest Commands
+
+Lock chests are chests that serve as "locks" for a room and need to be solved by placing required items into them. A room is only considered complete if **all** lock chests inside of it are solved (alongside other mechanics like spawners).
+
+* `/uda lockchest...`
+    * `create` — Creates a lock chest location at the player's position.
+    * `remove` — Removes a lock chest location.
+    * `info` — Displays the current values of the various internal lock chest fields.
+    * `set...`
+        * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the chest will be facing on spawn.
+        * `requiredItems <required_item_string>` — Sets the items and amounts that players need to place into this chest to solve it.
+
+### Required Item String Formatting
+
+The required items strings must adhere to the following format:
+
+`<material_name>#<amount>;<material_name>#<amount>;<material_name>#<amount>...`
+
+For example:
+
+`OAK_LOG#16;STONE#32;customitems:myitem#1`
+
+This will require a player to place **exactly** 16 oak logs, 32 stone blocks and 1 custom ItemsAdder item _myitem_ into the chest.
+
+## Barrier commands
