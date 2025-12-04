@@ -19,4 +19,15 @@ The main command is `/uniteddungeonsadmin`. This guide uses the alias `/uda` for
     * `set ...`
         * `name <new_name>` — Sets the name to a new one. The new name must be unique. *Attention: use underscores (_) for spaces.**
         * `description <a long description...>` — Sets the description that will be dispayed to players in the dungeon information screen.
-        * `name <new_name>` — Sets the name to a new one. The new name must be unique. *Attention: use underscores (_) for spaces.**
+        * `location` — Sets the location of the dungeon to the player's position, and moves all rooms and room contents to their new relative positions.
+        * `warp` — Sets the location of the dungeon warp. This location is where players will be teleported when using the dungeon warp command, the entrance command, or when they get auto-teleported out due to cooldowns or other effects. **Must be outside of a dungeon room.**
+        * `playerDetectionRange <number_in_blocks>` — How close a player needs to get to the dungeon in order for detailed checks (e.g. mob spawing conditions) to start
+        * `ticksBeforeSleep <number_in_ticks>` — How many ticks need to pass without a player being in the detection range before the dungeon will stop detailed checks and go to sleep mode.
+        * `isPublic <true|false>` — If true, the dungeon can be seen in the public dungeon list, and opening and completion of the dungeon will be publicly broadcasted.
+        * `isLockable <true|false>` — If true, the dungeon can locked by player parties.
+        * `locktime <number_in_seconds>` — How long a dungeon will stay locked to a player party when the lock command is used, before opening up again.
+        * `cooldownTime <number_in_seconds>` — How long the dungeon will stay in cooldown after completion before it resets and opens up again.
+        * `pulloutTime <number_in_seconds>` — How long players will have after completing the dungeon before they get auto-teleported back to the entrance.
+        * `disableElytra <true|false>` — Disables the use of Elytras in the dungeon
+        * `disableEnderpearls <true|false>` — Disables the use of Ender pearls in the dungeon
+        * `disableWindcharges <true|false>` — Disables the use of wind charges in the dungeon
