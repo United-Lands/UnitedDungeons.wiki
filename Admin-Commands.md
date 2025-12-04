@@ -74,5 +74,11 @@ The reward strings must adhere to the folling format:
 
 For example:
 
-`25%OAK_LOG#16-32;50%STONE#32-64,25%customitem:myitem#1`
+`25%OAK_LOG#16-32;50%STONE#32-64,25%customitems:myitem#1`
 
+A pick from this table will have
+* 25% chance to return between 16 and 32 oak logs,
+* 50% chance to return between 32 and 32 stone blocks,
+* 25% chance to return 1 custom ItemsAdder item _myitem_ in the namespace _customitem_
+
+If all combined chances are below 100%, the remaining percentages will return nothing. If all combined chances exceed 100%, they will be normalized to add up to 100% (e.g. 50% + 50% + 50% + 50% = 200% will effectively result in 25% + 25% + 25% + 25% = 100%) 
