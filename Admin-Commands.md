@@ -11,7 +11,7 @@ The main command is `/uniteddungeonsadmin`. This guide uses the alias `/uda` for
 
 * `/uda dungeon ...`
     * `create <dungeon_name>` — Creates a new dungeon file and starts an edit session for it. The dungeon name must be unique. **Attention: use underscores (_) for spaces.**
-    * `edit <dungeon_name>` — Starts an edit session for this dungeon. All dungeon, room and room item commands below will apply to the user's current edit session.
+    * `edit <dungeon_name>` — Starts an edit session for this dungeon. **All dungeon, room and room item commands below will apply to the user's current edit session.**
     * `delete` — Deletes the dungeon file.
     * `start` — Resets and starts the dungeon. If the dungeon is set to public, will also send a broadcast about the opening.
     * `start` — Resets and stops the dungeon.
@@ -31,3 +31,20 @@ The main command is `/uniteddungeonsadmin`. This guide uses the alias `/uda` for
         * `disableElytra <true|false>` — Disables the use of Elytras in the dungeon
         * `disableEnderpearls <true|false>` — Disables the use of Ender pearls in the dungeon
         * `disableWindcharges <true|false>` — Disables the use of wind charges in the dungeon
+
+## Room commands
+
+All room commands (except for `create`) require the editing player to be inside of the room they want to change.
+
+* `/uda room...`
+    * `create <room_name> [width] [length]` — Creates a new room with default size 8, 8, 8. Use the optional arguments for width and length to create rooms with odd edge lengths.
+    * `delete` — Deletes the room and all contents.
+    * `info` — Displays the current values of the various internal room fields.
+    * `expand <x|y|z> <number>` — Expands the room along the chosen axis by the given number of blocks **on both sides**. The number can be negative to shrink.
+    * `move <x|y|z> <number>` — Moves the room along the chosen axis by the given number of blocks. The number can be negative.
+    * `state <edit|reset|complete>` — Sets the room to one of the three states:
+        * Edit: Despawn all room elements.
+        * Reset: Spawns barriers and lock chests, despawn rewards chest (simulates room reset)
+        * Complete: Despawns barriers and lock chests, spawns reward chests (simulates room completion)
+
+
