@@ -52,3 +52,27 @@ All room commands (except for `create`) require the editing player to be inside 
         * `enableLocking <true|false>` — If true, this room can be used to start a dungeon party / lock the dungeon.
         * `mustBeCompleted <true|false>` — If true, the room must be solved (e.g. all lock chests and all spawners completed). A dungeon as a whole is only considered complete when **all rooms** with `mustBeCompleted = true` have been solved. _Rooms without solvable elements (like spawners) are considered solved by default._
         * `needsOtherRoomCompleted <room_name>` — If set to a room name, the provided room **must have been solved** before players are allowed to enter this room. (This is a measure against cheating, e.g. players skipping rooms by glitching through walls etc.)
+
+# Reward Chest commands
+
+Reward chests are loot chests that are spawned when a room is completed. All commands except `create` require the player to stand at the location of a reward chest.
+
+* `/uda chest...`
+    * `create` — Creates a reward chest location at the player's position.
+    * `remove` — Removes a reward chest location.
+    * `info` — Displays the current values of the various internal chest fields.
+    * `set...`
+        * `rewards <rewards_string>` — sets the fixed item loot table of this chest (see **Rewards String Formatting** below).
+        * `randomRewards <rewards_string>` — sets the random item loot table of this chest (see **Rewards String Formatting** below). The number of picks from this loot table is determined by `randomRewardCount`.
+        * `randomRewardCount` — Sets how many times loot is picked from the `randomRewards` when the chest spawns.
+
+### Rewards String Formatting
+
+The reward strings must adhere to the folling format:
+
+`<percentage>%<material_name>#<min_amount>[-<max_amount>];<percentage>%<material_name>#<min_amount>[-<max_amount>];...`
+
+For example:
+
+`25%OAK_LOG#16-32;50%STONE#32-64,25%customitem:myitem#1`
+
