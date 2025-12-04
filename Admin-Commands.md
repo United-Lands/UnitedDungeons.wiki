@@ -112,21 +112,29 @@ This will require a player to place **exactly** 16 oak logs, 32 stone blocks and
 Barriers are blocks that either spawn or despawn when a room is reset ot completed. By default, a barrier will spawn on reset of a dungeon and despawn when a room is completed (e.g. to allow players to progress through a door when a room is finished), but can also be set to behave the other way around (e.g. to spawn a new bridge when a room completes).
 
 * `/uda barrier ...`
-    * `create` — Creates a reward chest location at the player's position.
-    * `remove` — Removes a reward chest location.
-    * `info` — Displays the current values of the various internal chest fields.
+    * `create` — Creates a barrier location at the player's position.
+    * `remove` — Removes a barrier location.
+    * `info` — Displays the current values of the various internal barrier fields.
     * `set...`
-        * `material <material_name>` — Sets block material used (Bukkit or custom), e.g. SMOOTH_SANDSTONE
-        * `height <number_in_blocks>` — Sets height of the barrier
-        * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the block will be facing on spawn, is supported by the block type.
-        * `triggerChance <decimal_number>` — The chance of the barrier spawning / despawning, in a range from 0.0 - 1.0
-        * `inverse <true|false>` — If inverse is true, the barrier will **spawn on reset and despawen on room completion**. If inverse is false, it will spawn on reset and despawn on room completion.
+        * `material <material_name>` — Sets the block material used (Bukkit or custom), e.g. SMOOTH_SANDSTONE
+        * `height <number_in_blocks>` — Sets the height of the barrier
+        * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the block will be facing on spawn, if supported by the block type.
+        * `triggerChance <decimal_number>` — The chance of the barrier spawning / despawning, in a range of 0.0 - 1.0
+        * `inverse <true|false>` — If inverse is true, the barrier will **despawn on reset and spawn on room completion**. If inverse is false, it will spawn on reset and despawn on room completion.
 
 ## Spawner Commands
 
 Spawners (surprisingly) spawn dungeon mobs when players get within their activation radius. Spawners count as completed when the `killsToComplete` number of killed mobs is reached, after which they will stop spawning. A room only counts as completed if **all spawners in it are completed** (alongside other mechanics like lock chests). 
 
 * `/uda spawner ...`
-    * `create` — Creates a reward chest location at the player's position.
+    * `create` — Creates a spawner location at the player's position.
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
+    * `set...`
+        * `mobType <mob_type_name>` — Sets the mob type to spawn. Can be either a Bukkit mob type (e.g. ZOMBIE), or a MythicMobs mob (e.g. SkeletalWarrior)
+        * `maxMobs <number>` — The number to which the spawner will spawn mobs before waiting. When players kill those mobs, the spawner will resume spawning until the maxMobs number is reached again.
+        * `isGroupSpawn <true|false>` — If true, the spawner will spawn as many mobs as necessary to reach `maxMobs` in one execution. If false, it will spawn the mobs individually (adhering to the `spawnFrequency`).
+        * `spawnFrequency <number_in_milliseconds>` — The minimum time that needs to pass between spawn attempts.
+        * `killToComplete <number>` — The number of mobs players have to kill to complete this spawner.
+        * `radius <number_in_blocks>` — How close a player has to get to this spawner to trigger spawning.
+
