@@ -53,7 +53,7 @@ All room commands (except for `create`) require the editing player to be inside 
         * `mustBeCompleted <true|false>` — If true, the room must be solved (e.g. all lock chests and all spawners completed). A dungeon as a whole is only considered complete when **all rooms** with `mustBeCompleted = true` have been solved. _Rooms without solvable elements (like spawners) are considered solved by default._
         * `needsOtherRoomCompleted <room_name>` — If set to a room name, the provided room **must have been solved** before players are allowed to enter this room. (This is a measure against cheating, e.g. players skipping rooms by glitching through walls etc.)
 
-# Reward Chest commands
+## Reward Chest commands
 
 Reward chests are loot chests that are spawned when a room is completed. All commands except `create` require the player to stand at the location of a reward chest.
 
