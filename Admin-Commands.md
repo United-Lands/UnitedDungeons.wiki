@@ -61,7 +61,7 @@ Reward chests are loot chests that are spawned when a room is completed. All com
     * `create` — Creates a reward chest location at the player's position.
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
-    * `set...`
+    * `set ...`
         * `rewards <rewards_string>` — Sets the fixed item loot table of this chest (see **Rewards String Formatting** below).
         * `randomRewards <rewards_string>` — sets the random item loot table of this chest (see **Rewards String Formatting** below). The number of picks from this loot table is determined by `randomRewardCount`.
         * `randomRewardCount` — Sets how many times loot is picked from the `randomRewards` when the chest spawns.
@@ -91,7 +91,7 @@ Lock chests are chests that serve as "locks" for a room and need to be solved by
     * `create` — Creates a lock chest location at the player's position.
     * `remove` — Removes a lock chest location.
     * `info` — Displays the current values of the various internal lock chest fields.
-    * `set...`
+    * `set ...`
         * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the chest will be facing on spawn.
         * `requiredItems <required_item_string>` — Sets the items and amounts that players need to place into this chest to solve it.
 
@@ -115,7 +115,7 @@ Barriers are blocks that either spawn or despawn when a room is reset ot complet
     * `create` — Creates a barrier location at the player's position.
     * `remove` — Removes a barrier location.
     * `info` — Displays the current values of the various internal barrier fields.
-    * `set...`
+    * `set ...`
         * `material <material_name>` — Sets the block material used (Bukkit or custom), e.g. SMOOTH_SANDSTONE
         * `height <number_in_blocks>` — Sets the height of the barrier
         * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the block will be facing on spawn, if supported by the block type.
@@ -130,7 +130,7 @@ Spawners (surprisingly) spawn dungeon mobs when players get within their activat
     * `create` — Creates a spawner location at the player's position.
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
-    * `set...`
+    * `set ...`
         * `mobType <mob_type_name>` — Sets the mob type to spawn. Can be either a Bukkit mob type (e.g. ZOMBIE), or a MythicMobs mob (e.g. SkeletalWarrior)
         * `maxMobs <number>` — The number to which the spawner will spawn mobs before waiting. When players kill those mobs, the spawner will resume spawning until the maxMobs number is reached again.
         * `isGroupSpawn <true|false>` — If true, the spawner will spawn as many mobs as necessary to reach `maxMobs` in one execution. If false, it will spawn the mobs individually (adhering to the `spawnFrequency`).
