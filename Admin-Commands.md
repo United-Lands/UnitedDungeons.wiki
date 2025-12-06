@@ -55,7 +55,7 @@ All room commands (except for `create`) require the editing player to be inside 
 
 ## Loot Chest commands
 
-Loot chests that spawned when a room is completed. All commands except `create` require the player to stand at the location of a loot chest.
+Loot chests are spawned when a room is completed. All commands except `create` require the player to stand at the location of a loot chest.
 
 * `/uda lootchest ...`
     * `create` — Creates a reward chest location at the player's position.
