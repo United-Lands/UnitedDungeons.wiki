@@ -53,22 +53,24 @@ All room commands (except for `create`) require the editing player to be inside 
         * `mustBeCompleted <true|false>` — If true, the room must be solved (e.g. all lock chests and all spawners completed). A dungeon as a whole is only considered complete when **all rooms** with `mustBeCompleted = true` have been solved. _Rooms without solvable elements (like spawners) are considered solved by default._
         * `needsOtherRoomCompleted <room_name>` — If set to a room name, the provided room **must have been solved** before players are allowed to enter this room. (This is a measure against cheating, e.g. players skipping rooms by glitching through walls etc.)
 
-## Reward Chest commands
+## Loot Chest commands
 
-Reward chests are loot chests that are spawned when a room is completed. All commands except `create` require the player to stand at the location of a reward chest.
+Loot chests that spawned when a room is completed. All commands except `create` require the player to stand at the location of a loot chest.
 
-* `/uda chest ...`
+* `/uda lootchest ...`
     * `create` — Creates a reward chest location at the player's position.
     * `remove` — Removes a reward chest location.
     * `info` — Displays the current values of the various internal chest fields.
     * `set ...`
-        * `rewards <rewards_string>` — Sets the fixed item loot table of this chest (see **Rewards String Formatting** below).
-        * `randomRewards <rewards_string>` — sets the random item loot table of this chest (see **Rewards String Formatting** below). The number of picks from this loot table is determined by `randomRewardCount`.
-        * `randomRewardCount` — Sets how many times loot is picked from the `randomRewards` when the chest spawns.
+        * `material <material_name>` — A Bukkit material to represent the loot chest. _Default: CHEST_
+        * `facing <NORTH|SOUTH|EAST|WEST|UP|DOWN>` — Sets the direction the block will be facing on spawn, if supported by the block type. _Default: NORTH_
+        * `loot <rewards_string>` — Sets the fixed item loot table of this chest (see **Loot String Formatting** below).
+        * `randomLoot <rewards_string>` — sets the random item loot table of this chest (see **Loot String Formatting** below). The number of picks from this loot table is determined by `randomLootCount`.
+        * `randomLootCount` — Sets how many times loot is picked from the `randomLoot` when the chest spawns.
 
-### Rewards String Formatting
+### Loot String Formatting
 
-The reward strings must adhere to the following format:
+The loot strings must adhere to the following format:
 
 `<percentage>%<material_name>#<min_amount>[-<max_amount>];<percentage>%<material_name>#<min_amount>[-<max_amount>];...`
 
@@ -118,7 +120,7 @@ Barriers are blocks that either spawn or despawn when a room is reset ot complet
     * `set ...`
         * `material <material_name>` — Sets the block material used (Bukkit or custom), e.g. SMOOTH_SANDSTONE
         * `height <number_in_blocks>` — Sets the height of the barrier
-        * `facing <NORTH|SOUTH|EAST|WEST>` — Sets the direction the block will be facing on spawn, if supported by the block type.
+        * `facing <NORTH|SOUTH|EAST|WEST|UP|DOWN>` — Sets the direction the block will be facing on spawn, if supported by the block type.
         * `triggerChance <decimal_number>` — The chance of the barrier spawning / despawning, in a range of 0.0 - 1.0
         * `inverse <true|false>` — If inverse is true, the barrier will **despawn on reset and spawn on room completion**. If inverse is false, it will spawn on reset and despawn on room completion.
 
