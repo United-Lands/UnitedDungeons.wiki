@@ -58,14 +58,14 @@ All room commands (except for `create`) require the editing player to be inside 
 Loot chests are spawned when a room is completed. All commands except `create` require the player to stand at the location of a loot chest.
 
 * `/uda lootchest ...`
-    * `create` — Creates a reward chest location at the player's position.
-    * `remove` — Removes a reward chest location.
-    * `info` — Displays the current values of the various internal chest fields.
+    * `create` — Creates a loot chest location at the player's position.
+    * `remove` — Removes a loot chest location.
+    * `info` — Displays the current values of the various internal loot chest fields.
     * `set ...`
         * `material <material_name>` — A Bukkit material to represent the loot chest. _Default: CHEST_
         * `facing <NORTH|SOUTH|EAST|WEST|UP|DOWN>` — Sets the direction the block will be facing on spawn, if supported by the block type. _Default: NORTH_
-        * `loot <rewards_string>` — Sets the fixed item loot table of this chest (see **Loot String Formatting** below).
-        * `randomLoot <rewards_string>` — sets the random item loot table of this chest (see **Loot String Formatting** below). The number of picks from this loot table is determined by `randomLootCount`.
+        * `loot <loot_string>` — Sets the fixed item loot table of this chest (see **Loot String Formatting** below).
+        * `randomLoot <loot_string>` — sets the random item loot table of this chest (see **Loot String Formatting** below). The number of picks from this loot table is determined by `randomLootCount`.
         * `randomLootCount` — Sets how many times loot is picked from the `randomLoot` when the chest spawns.
 
 ### Loot String Formatting
@@ -73,6 +73,8 @@ Loot chests are spawned when a room is completed. All commands except `create` r
 The loot strings must adhere to the following format:
 
 `<percentage>%<material_name>#<min_amount>[-<max_amount>];<percentage>%<material_name>#<min_amount>[-<max_amount>];...`
+
+`<percentage>%` may be omitted, which will count as 100%.
 
 For example:
 
@@ -108,6 +110,18 @@ For example:
 `OAK_LOG#16;STONE#32;customitems:myitem#1`
 
 This will require a player to place **exactly** 16 oak logs, 32 stone blocks and 1 custom ItemsAdder item _myitem_ into the chest.
+
+## Supply Chest commands
+
+Supply chests are spawned / refilled when a dungeon is reset / starts. They can contain helpful items that players can collect while venturing through the dungeon. All commands except `create` require the player to stand at the location of a supply chest.
+
+* `/uda supplychest ...`
+    * `create` — Creates a supply chest location at the player's position.
+    * `remove` — Removes a supply chest location.
+    * `info` — Displays the current values of the various internal supply chest fields.
+    * `set ...`
+        * `facing <NORTH|SOUTH|EAST|WEST|UP|DOWN>` — Sets the direction the chest will be facing on spawn. _Default: NORTH_
+        * `items <loot_string>` — Sets the fixed item table of this chest (see **Loot String Formatting** below).
 
 ## Barrier commands
 
