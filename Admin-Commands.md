@@ -121,7 +121,7 @@ Supply chests are spawned / refilled when a dungeon is reset / starts. They can 
     * `info` — Displays the current values of the various internal supply chest fields.
     * `set ...`
         * `facing <NORTH|SOUTH|EAST|WEST|UP|DOWN>` — Sets the direction the chest will be facing on spawn. _Default: NORTH_
-        * `items <loot_string>` — Sets the fixed item table of this chest (see **Loot String Formatting** below).
+        * `items <loot_string>` — Sets the fixed item table of this chest (see **Loot String Formatting** above).
 
 ## Barrier commands
 
